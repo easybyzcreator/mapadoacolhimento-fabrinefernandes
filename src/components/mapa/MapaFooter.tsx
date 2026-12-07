@@ -23,7 +23,7 @@ export const MapaFooter: React.FC<MapaFooterProps> = ({ onScrollToSection }) => 
             <button
               type="button"
               onClick={() => onScrollToSection('hero-carousel')}
-              className="h-16 sm:h-20 inline-flex items-center cursor-pointer transition-transform hover:scale-105"
+              className="h-20 sm:h-20 inline-flex items-center cursor-pointer transition-transform hover:scale-105"
               aria-label="Voltar ao topo"
             >
               {!mapaLogoError ? (

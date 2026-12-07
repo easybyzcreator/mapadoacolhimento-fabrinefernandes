@@ -270,9 +270,9 @@ export const MapaContactSection: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-6 rounded-full bg-[#FA4E74] hover:bg-[#E1385E] text-white font-brand font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                className="w-full py-3.5 px-3.5 sm:px-6 rounded-full bg-[#FA4E74] hover:bg-[#E1385E] text-white font-brand font-black text-[10px] sm:text-sm uppercase tracking-normal sm:tracking-wider leading-tight text-center shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer sm:whitespace-nowrap"
               >
-                <Send className="w-4 h-4 shrink-0" />
+                <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 <span>Enviar para o WhatsApp da Fabrine</span>
               </button>
             </form>

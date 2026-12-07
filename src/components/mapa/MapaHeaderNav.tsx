@@ -64,15 +64,15 @@ export const MapaHeaderNav: React.FC<MapaHeaderNavProps> = ({
           </a>
         </div>
 
-        {/* Center: M.A.P.A. do Acolhimento Brand Logo (+45% larger at top) */}
-        <div className="my-1 mb-2 lg:mb-3">
+        {/* Center: M.A.P.A. do Acolhimento Brand Logo (+30% larger & lower on mobile only) */}
+        <div className={`${scrolled ? 'my-1 mb-2' : 'mt-9 sm:mt-1 mb-2'} lg:mb-3`}>
           <button
             type="button"
             onClick={() => handleLinkClick('hero-carousel')}
             className={`inline-flex items-center justify-center cursor-pointer select-none group transition-all duration-300 hover:scale-105 active:scale-95 ${
               scrolled
-                ? 'h-[72px] sm:h-[84px] md:h-[96px]'
-                : 'h-[98px] sm:h-[114px] md:h-[140px]'
+                ? 'h-[94px] sm:h-[84px] md:h-[96px]'
+                : 'h-[128px] sm:h-[114px] md:h-[140px]'
             }`}
             aria-label="M.A.P.A. do Acolhimento® - Voltar ao topo"
           >
