@@ -61,6 +61,7 @@ const VERSION_THEMES: Record<
 
 const VersionPlanCard: React.FC<{ version: MapaVersionCard }> = ({ version }) => {
   const [detailsOpen, setDetailsOpen] = useState(true);
+  const [pricingOpen, setPricingOpen] = useState(false);
   const [selectedPlanId, setSelectedPlanId] = useState(version.plans[0].id);
   const [imgError, setImgError] = useState(false);
 
@@ -172,61 +173,90 @@ const VersionPlanCard: React.FC<{ version: MapaVersionCard }> = ({ version }) =>
         </div>
       </div>
 
-      {/* Pricing Box + Primary CTA */}
+      {/* Collapsible Investment / Pricing Box + Primary CTA */}
       <div className="px-6 sm:px-7 pb-6 sm:pb-7 pt-2">
-        <div className={`rounded-xl ${theme.priceBoxBg} border ${theme.priceBoxBorder} p-4 sm:p-5 mb-4`}>
-          <label
-            htmlFor={`plan-select-${version.id}`}
-            className="block font-brand font-black text-[10px] sm:text-[11px] uppercase tracking-wider text-[#606060] mb-2"
+        {!pricingOpen ? (
+          <button
+            type="button"
+            onClick={() => setPricingOpen(true)}
+            aria-expanded={false}
+            className={`w-full py-3.5 px-5 rounded-full font-brand font-black text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap ${theme.buttonBg}`}
           >
-            Selecione o plano ideal para você:
-          </label>
-          <select
-            id={`plan-select-${version.id}`}
-            value={selectedPlanId}
-            onChange={(e) => setSelectedPlanId(e.target.value)}
-            className="w-full rounded-lg bg-white border border-stone-300 px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#412213] focus:outline-none focus:ring-2 focus:ring-[#56C45F] cursor-pointer"
-          >
-            {version.plans.map((plan) => (
-              <option key={plan.id} value={plan.id}>
-                {plan.label}
-              </option>
-            ))}
-          </select>
+            <span>Ver Investimento</span>
+            <ChevronDown className="w-4 h-4 shrink-0" />
+          </button>
+        ) : (
+          <div>
+            <div className={`rounded-xl ${theme.priceBoxBg} border ${theme.priceBoxBorder} p-4 sm:p-5 mb-4`}>
+              <div className="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-stone-200/80">
+                <span className={`font-brand font-black text-[11px] uppercase tracking-wider ${theme.kickerText}`}>
+                  Investimento
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPricingOpen(false)}
+                  aria-expanded={true}
+                  className="inline-flex items-center gap-1 font-brand font-bold text-[11px] uppercase tracking-wider text-stone-500 hover:text-[#412213] transition cursor-pointer"
+                >
+                  <span>Ocultar</span>
+                  <ChevronUp className="w-3.5 h-3.5" />
+                </button>
+              </div>
 
-          <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-stone-200/80">
-            <div>
-              <span className="block font-brand font-bold text-[10px] uppercase tracking-wider text-stone-500">
-                Taxa de configuração
-              </span>
-              <span className="block font-brand font-black text-sm sm:text-base text-[#412213] mt-0.5 tabular-nums">
-                {selectedPlan.setupFee}
-              </span>
+              <label
+                htmlFor={`plan-select-${version.id}`}
+                className="block font-brand font-black text-[10px] sm:text-[11px] uppercase tracking-wider text-[#606060] mb-2"
+              >
+                Selecione o plano ideal para você:
+              </label>
+              <select
+                id={`plan-select-${version.id}`}
+                value={selectedPlanId}
+                onChange={(e) => setSelectedPlanId(e.target.value)}
+                className="w-full rounded-lg bg-white border border-stone-300 px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#412213] focus:outline-none focus:ring-2 focus:ring-[#56C45F] cursor-pointer"
+              >
+                {version.plans.map((plan) => (
+                  <option key={plan.id} value={plan.id}>
+                    {plan.label}
+                  </option>
+                ))}
+              </select>
+
+              <div className="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-stone-200/80">
+                <div>
+                  <span className="block font-brand font-bold text-[10px] uppercase tracking-wider text-stone-500">
+                    Taxa de configuração
+                  </span>
+                  <span className="block font-brand font-black text-sm sm:text-base text-[#412213] mt-0.5 tabular-nums">
+                    {selectedPlan.setupFee}
+                  </span>
+                </div>
+                <div>
+                  <span className="block font-brand font-bold text-[10px] uppercase tracking-wider text-stone-500">
+                    Mensalidade
+                  </span>
+                  <span className="block font-brand font-black text-sm sm:text-base text-[#2E8B3A] mt-0.5 tabular-nums">
+                    {selectedPlan.monthlyFee}
+                  </span>
+                </div>
+              </div>
+
+              <p className="mt-3 text-[11px] font-medium text-[#606060]">
+                · {version.contractNote}
+              </p>
             </div>
-            <div>
-              <span className="block font-brand font-bold text-[10px] uppercase tracking-wider text-stone-500">
-                Mensalidade
-              </span>
-              <span className="block font-brand font-black text-sm sm:text-base text-[#2E8B3A] mt-0.5 tabular-nums">
-                {selectedPlan.monthlyFee}
-              </span>
-            </div>
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`w-full py-3.5 px-5 rounded-full font-brand font-black text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 whitespace-nowrap ${theme.buttonBg}`}
+            >
+              <MessageCircle className="w-4 h-4 shrink-0" />
+              <span>Quero adquirir essa opção</span>
+            </a>
           </div>
-
-          <p className="mt-3 text-[11px] font-medium text-[#606060]">
-            · {version.contractNote}
-          </p>
-        </div>
-
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`w-full py-3.5 px-5 rounded-full font-brand font-black text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 whitespace-nowrap ${theme.buttonBg}`}
-        >
-          <MessageCircle className="w-4 h-4 shrink-0" />
-          <span>Quero adquirir essa opção</span>
-        </a>
+        )}
       </div>
     </article>
   );
@@ -334,7 +364,7 @@ export const MapaVersionsSection: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-start">
             {MAPA_VERSIONS.map((version) => (
               <VersionPlanCard key={version.id} version={version} />
             ))}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, PlayCircle, Smartphone, MonitorPlay, CheckCircle2 } from 'lucide-react';
+import { ExternalLink, PlayCircle, Smartphone, MonitorPlay, CheckCircle2, Radio } from 'lucide-react';
 import { MAPA_CONTACT } from '../../data/mapaData';
 
 interface MapaVideosSectionProps {
@@ -18,7 +18,7 @@ export const MapaVideosSection: React.FC<MapaVideosSectionProps> = ({
         {/* Heading */}
         <div className="max-w-3xl mx-auto text-center flex flex-col items-center mb-12 sm:mb-14">
           <span className="font-brand font-black text-xs uppercase tracking-wider text-[#68C9EA] mb-2">
-            Demonstração &amp; Apresentação
+            Demonstração, Apresentação &amp; Live de Lançamento
           </span>
           <h2 className="font-script text-4xl sm:text-5xl md:text-6xl text-white leading-tight text-balance">
             Veja o M.A.P.A. do Acolhimento® na Prática
@@ -39,11 +39,10 @@ export const MapaVideosSection: React.FC<MapaVideosSectionProps> = ({
           </p>
         </div>
 
-        {/* Asymmetric Layout: Left 16:9 YouTube (7 cols) + Right 9:16 Reels Mobile Frame (5 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Video 1: Horizontal 16:9 YouTube Presentation */}
-          <div className="lg:col-span-7 rounded-2xl bg-stone-900 border border-white/10 overflow-hidden flex flex-col justify-between shadow-2xl">
-            <div>
+        {/* Row 1: Video 01 — Featured Horizontal 16:9 YouTube Presentation */}
+        <div className="rounded-2xl bg-stone-900 border border-white/10 overflow-hidden shadow-2xl mb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <div className="lg:col-span-7 bg-black flex items-center">
               <div className="relative w-full aspect-video bg-black">
                 <iframe
                   src={`https://www.youtube.com/embed/${MAPA_CONTACT.youtubeVideoId}?rel=0`}
@@ -54,7 +53,9 @@ export const MapaVideosSection: React.FC<MapaVideosSectionProps> = ({
                   loading="lazy"
                 />
               </div>
+            </div>
 
+            <div className="lg:col-span-5 flex flex-col justify-between">
               <div className="p-6 sm:p-8">
                 <div className="flex items-center gap-2 text-[#56C45F] mb-2">
                   <MonitorPlay className="w-4 h-4 shrink-0" />
@@ -65,7 +66,7 @@ export const MapaVideosSection: React.FC<MapaVideosSectionProps> = ({
                 <h3 className="font-brand font-black text-lg sm:text-2xl text-white mb-3">
                   Por que o M.A.P.A. transforma o primeiro contato
                 </h3>
-                <p className="text-stone-300 text-xs sm:text-sm leading-relaxed mb-6">
+                <p className="text-stone-300 text-xs sm:text-sm leading-relaxed mb-5">
                   Entenda a metodologia criada por Fabrine Fernandes, como eliminar pontos cegos no
                   atendimento neurodivergente e como preparar sua equipe antes mesmo da chegada do
                   aluno ou paciente.
@@ -86,28 +87,30 @@ export const MapaVideosSection: React.FC<MapaVideosSectionProps> = ({
                   </li>
                 </ul>
               </div>
-            </div>
 
-            <div className="px-6 sm:px-8 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
-              <span className="text-xs text-stone-400 font-medium">Formato Widescreen · YouTube</span>
-              <a
-                href={MAPA_CONTACT.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-brand font-bold text-xs uppercase tracking-wider text-[#68C9EA] hover:text-white transition whitespace-nowrap"
-              >
-                <span>Abrir no YouTube</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              <div className="px-6 sm:px-8 pb-6 pt-4 flex items-center justify-between border-t border-white/10">
+                <span className="text-xs text-stone-400 font-medium">Formato Widescreen · YouTube</span>
+                <a
+                  href={MAPA_CONTACT.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-brand font-bold text-xs uppercase tracking-wider text-[#68C9EA] hover:text-white transition whitespace-nowrap"
+                >
+                  <span>Abrir no YouTube</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
             </div>
           </div>
+        </div>
 
-          {/* Video 2: Vertical 9:16 Reels Smartphone Frame */}
-          <div className="lg:col-span-5 rounded-2xl bg-stone-900 border border-white/10 p-6 sm:p-7 flex flex-col justify-between shadow-2xl">
-            <div className="flex flex-col items-center">
-              {/* Top label */}
-              <div className="w-full text-center lg:text-left mb-5">
-                <div className="inline-flex lg:flex items-center gap-2 text-[#FA4E74] mb-1.5">
+        {/* Row 2: Video 02 & Video 03 — Side-by-Side 9:16 Vertical Reels Smartphone Frames */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          {/* Video 02: Sistema por Dentro (Reels 9:16) */}
+          <div className="rounded-2xl bg-stone-900 border border-white/10 p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+            <div className="flex flex-col items-center flex-1">
+              <div className="w-full text-center md:text-left mb-6">
+                <div className="inline-flex md:flex items-center gap-2 text-[#FA4E74] mb-1.5">
                   <Smartphone className="w-4 h-4 shrink-0" />
                   <span className="font-brand font-black text-xs uppercase tracking-wider">
                     Vídeo 02 · Sistema por Dentro (Reels)
@@ -116,15 +119,14 @@ export const MapaVideosSection: React.FC<MapaVideosSectionProps> = ({
                 <h3 className="font-brand font-black text-lg sm:text-xl text-white">
                   Veja o M.A.P.A. rodando na tela
                 </h3>
-                <p className="text-stone-400 text-xs sm:text-sm mt-1.5 leading-relaxed">
+                <p className="text-stone-300 text-xs sm:text-sm mt-2 leading-relaxed">
                   Navegue pelo painel de controle, fichas recebidas e protocolo anticrise em formato
-                  vertical direto do celular.
+                  vertical direto do celular, com leitura visual clara e rápida para toda a equipe.
                 </p>
               </div>
 
               {/* Sleek 9:16 Vertical Phone Player Frame */}
-              <div className="w-full max-w-[290px] sm:max-w-[310px] mx-auto rounded-[28px] p-2 bg-stone-800 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
-                {/* Subtle phone top bar */}
+              <div className="w-full max-w-[290px] sm:max-w-[310px] mx-auto mt-auto rounded-[28px] p-2 bg-stone-800 border border-white/15 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
                 <div className="flex items-center justify-center pb-1.5">
                   <span className="w-12 h-1 rounded-full bg-stone-700" aria-hidden="true" />
                 </div>
@@ -141,7 +143,7 @@ export const MapaVideosSection: React.FC<MapaVideosSectionProps> = ({
               </div>
             </div>
 
-            <div className="mt-5 pt-4 flex items-center justify-between border-t border-white/10">
+            <div className="mt-6 pt-4 flex items-center justify-between border-t border-white/10">
               <span className="inline-flex items-center gap-1.5 text-xs text-stone-400 font-medium">
                 <PlayCircle className="w-3.5 h-3.5 text-[#FA4E74]" />
                 <span>Formato Vertical · 9:16</span>
@@ -151,6 +153,67 @@ export const MapaVideosSection: React.FC<MapaVideosSectionProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 font-brand font-bold text-xs uppercase tracking-wider text-[#FA4E74] hover:text-white transition whitespace-nowrap"
+              >
+                <span>Tela cheia</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Video 03: Live de Lançamento do M.A.P.A. do Acolhimento (Reels 9:16) */}
+          <div className="rounded-2xl bg-stone-900 border border-[#F9DC3F]/25 p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+            <div className="flex flex-col items-center flex-1">
+              <div className="w-full text-center md:text-left mb-6">
+                <div className="inline-flex md:flex items-center gap-2 text-[#F9DC3F] mb-1.5">
+                  <Radio className="w-4 h-4 shrink-0" />
+                  <span className="font-brand font-black text-xs uppercase tracking-wider">
+                    Vídeo 03 · Live de Lançamento (Reels)
+                  </span>
+                </div>
+                <h3 className="font-brand font-black text-lg sm:text-xl text-white">
+                  Live de Lançamento do M.A.P.A. do Acolhimento®
+                </h3>
+                <div className="text-stone-300 text-xs sm:text-sm mt-2 leading-relaxed space-y-2">
+                  <p>
+                    Na nossa live, mostramos na prática como funciona essa plataforma (nas versões
+                    Kids &amp; Teens, Adultos e Híbrido) e como ela transforma a rotina de
+                    acolhimento.
+                  </p>
+                  <p className="text-stone-400">
+                    Se você é gestor escolar, professor, terapeuta ou profissional da saúde que
+                    atende pessoas neurodivergentes, esse encontro é para você.
+                  </p>
+                </div>
+              </div>
+
+              {/* Sleek 9:16 Vertical Phone Player Frame */}
+              <div className="w-full max-w-[290px] sm:max-w-[310px] mx-auto mt-auto rounded-[28px] p-2 bg-stone-800 border border-[#F9DC3F]/30 shadow-[0_20px_50px_rgba(0,0,0,0.65)]">
+                <div className="flex items-center justify-center pb-1.5">
+                  <span className="w-12 h-1 rounded-full bg-stone-700" aria-hidden="true" />
+                </div>
+                <div className="relative w-full aspect-[9/16] rounded-[20px] overflow-hidden bg-black">
+                  <iframe
+                    src={MAPA_CONTACT.liveLaunchPreviewUrl}
+                    title="Live de Lançamento do M.A.P.A. do Acolhimento® (Reels)"
+                    className="absolute inset-0 w-full h-full border-0"
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6 pt-4 flex items-center justify-between border-t border-white/10">
+              <span className="inline-flex items-center gap-1.5 text-xs text-stone-400 font-medium">
+                <PlayCircle className="w-3.5 h-3.5 text-[#F9DC3F]" />
+                <span>Live Gravada · Vertical 9:16</span>
+              </span>
+              <a
+                href={MAPA_CONTACT.liveLaunchViewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-brand font-bold text-xs uppercase tracking-wider text-[#F9DC3F] hover:text-white transition whitespace-nowrap"
               >
                 <span>Tela cheia</span>
                 <ExternalLink className="w-3.5 h-3.5" />

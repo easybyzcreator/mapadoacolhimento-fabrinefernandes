@@ -44,6 +44,9 @@ export const MAPA_CONTACT = {
   driveVideoId: '1864g20K_hwYGkYaXKGHOVcjol1g2uaFo',
   drivePreviewUrl: 'https://drive.google.com/file/d/1864g20K_hwYGkYaXKGHOVcjol1g2uaFo/preview',
   driveViewUrl: 'https://drive.google.com/file/d/1864g20K_hwYGkYaXKGHOVcjol1g2uaFo/view',
+  liveLaunchVideoId: '1RWoTam4Ibg79Zqw1rluC7UAjm_ilRMiW',
+  liveLaunchPreviewUrl: 'https://drive.google.com/file/d/1RWoTam4Ibg79Zqw1rluC7UAjm_ilRMiW/preview',
+  liveLaunchViewUrl: 'https://drive.google.com/file/d/1RWoTam4Ibg79Zqw1rluC7UAjm_ilRMiW/view',
 };
 
 export function buildFabrineWhatsAppUrl(message: string): string {
