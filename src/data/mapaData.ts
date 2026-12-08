@@ -132,7 +132,8 @@ export const MAPA_PILLARS_THREE = [
   {
     number: '01',
     title: 'Instrumento de observação',
-    description: '38 itens para observar o comportamento de forma organizada.',
+    description:
+      'Mapeamento estruturado de sensibilidades, gatilhos e comunicação para observar e acolher de forma organizada.',
   },
   {
     number: '02',
@@ -263,7 +264,7 @@ export const MAPA_VERSIONS: MapaVersionCard[] = [
     summary:
       'Perfeito para profissionais e instituições que lidam com o neurodesenvolvimento infanto-juvenil e precisam de um protocolo claro e seguro de acolhimento e manejo diário.',
     forWhom:
-      'Clínicas de Psicopedagogia, Psicologia, Terapia Ocupacional, Fonoaudiologia, Escolas (Sala de aula comum e AEE), Professores e Auxiliares de Inclusão.',
+      'Clínicas de Psicopedagogia, Psicologia, Terapia Ocupacional, Fonoaudiologia, Escolas (Sala de aula comum e AEE), Professores e Profissionais de Apoio.',
     deliverables: [
       {
         title: 'Eliminação de Gatilhos',
@@ -321,7 +322,7 @@ export const MAPA_VERSIONS: MapaVersionCard[] = [
     summary:
       'A solução completa para profissionais e clínicas que atendem todas as faixas etárias. Flexibilidade total para alternar entre perfis infanto-juvenis e adultos dentro de uma única plataforma centralizada.',
     forWhom:
-      'Centros de Atendimento Multidisciplinar, Clínicas Integradas, Escolas de grande porte e profissionais autônomos com esteira de atendimento mista.',
+      'Centros de Atendimento Multidisciplinar, Clínicas Integradas, Escolas em geral, profissionais autônomos com esteira de atendimento mista.',
     deliverables: [
       {
         title: 'Centralização Absoluta',

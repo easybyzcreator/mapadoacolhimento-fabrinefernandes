@@ -67,9 +67,9 @@ export const MapaVideosSection: React.FC<MapaVideosSectionProps> = ({
                   Por que o M.A.P.A. transforma o primeiro contato
                 </h3>
                 <p className="text-stone-300 text-xs sm:text-sm leading-relaxed mb-5">
-                  Entenda a metodologia criada por Fabrine Fernandes, como eliminar pontos cegos no
-                  atendimento neurodivergente e como preparar sua equipe antes mesmo da chegada do
-                  aluno ou paciente.
+                  Entenda a metodologia criada por Fabrine Fernandes, como evitar dúvidas no
+                  atendimento inicial de neurodivergentes e como preparar sua equipe antes mesmo da
+                  chegada do aluno ou paciente.
                 </p>
 
                 <ul className="space-y-2.5 pt-4 border-t border-white/10 text-xs sm:text-sm text-stone-300">
